@@ -1,48 +1,43 @@
 <?php
-require_once 'Producto.php';
 
-class Carrito
-{
+class Carrito {
+
     private $productos = [];
     private $total = 0;
 
-    public function __construct()
-    {
-        $this->productos = [];
-        $this->total = 0;
-    }
+    // Sobrecarga simulada
+    public function agregarProducto() {
 
-    public function agregarProducto(Producto $producto)
-    {
+        $args = func_get_args();
+
+        // Caso 1: Objeto Producto
+        if (count($args) == 1 && $args[0] instanceof Producto) {
+            $producto = $args[0];
+        }
+        // Caso 2: ID, nombre, precio
+        elseif (count($args) == 3) {
+            $producto = new class($args[0], $args[1], "", $args[2], 1) extends Producto {
+                public function mostrarDetalle() {
+                    return "Producto rápido: {$this->nombre}";
+                }
+            };
+        }
+        else {
+            return "Parámetros inválidos";
+        }
+
         $this->productos[] = $producto;
-        $this->calcularTotal();
+        $this->total += $producto->getPrecio();
     }
 
-    public function eliminarProducto($id)
-    {
-        foreach ($this->productos as $key => $producto) {
-            if ($producto->getId() == $id) {
-                unset($this->productos[$key]);
-            }
-        }
-        $this->calcularTotal();
-    }
-
-    public function calcularTotal()
-    {
-        $this->total = 0;
-        foreach ($this->productos as $producto) {
-            $this->total += $producto->getPrecio();
-        }
-    }
-
-    public function getTotal()
-    {
+    public function calcularTotal() {
         return $this->total;
     }
 
-    public function getProductos()
-    {
-        return $this->productos;
+    public function mostrarCarrito() {
+        foreach ($this->productos as $p) {
+            echo $p->mostrarDetalle() . "<br>";
+        }
+        echo "Total: " . $this->total . " USD";
     }
 }
