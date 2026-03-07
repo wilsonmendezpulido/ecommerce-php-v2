@@ -129,5 +129,5 @@ xampp/htdocs/
 Ejecutar el proyecto
 
 Abrir en el navegador:
-
+ 
 http://localhost/ecommerce-php-v3
