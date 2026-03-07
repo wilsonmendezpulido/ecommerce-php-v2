@@ -1,20 +1,26 @@
 <?php
+
 require_once "Producto.php";
 
 class ProductoDigital extends Producto
 {
 
-    private $tamanioArchivo;
+    private $formatoArchivo;
+    private $tamanoArchivo;
 
-    public function __construct($id, $nombre, $descripcion, $precio, $stock, $tamanioArchivo)
+    public function __construct($id, $nombre, $descripcion, $precio, $stock, $formatoArchivo, $tamanoArchivo)
     {
+
         parent::__construct($id, $nombre, $descripcion, $precio, $stock);
-        $this->tamanioArchivo = $tamanioArchivo;
+
+        $this->formatoArchivo = $formatoArchivo;
+        $this->tamanoArchivo = $tamanoArchivo;
     }
 
-    // Sobreescritura
     public function mostrarDetalle()
     {
-        return "Producto Digital: {$this->nombre} - {$this->precio} USD - Tamaño: {$this->tamanioArchivo}MB";
+
+        return parent::mostrarDetalle() .
+            " | Formato: {$this->formatoArchivo} | Tamaño: {$this->tamanoArchivo}MB";
     }
 }
